@@ -2,4 +2,4 @@
 - 👀 I’m interested Datascience.
 - 🌱 I’m currently learning Python and JS. I'm proficient in SQL
 - 💞️ I’m looking to collaborate on Data Science projects
-- 📫 Reach me @AnitroK in Discord
+- 📫 Reach me @An8roK in Discord
