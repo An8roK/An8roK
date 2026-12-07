@@ -1,9 +1,4 @@
-- 👋 Hi, I’m @An8roK (Anirudh Venkatesh)
-- 👀 I’m interested Datascience.
-- 🌱 I’m currently learning Python and JS. I'm proficient in SQL
-- 💞️ I’m looking to collaborate on Data Science projects
-- 📫 Reach me @An8roK in Discord
-
+# Anirudh Venkatesh
 
 **Product & Solutions Architecture · Quantitative Finance · Production Data & ML Systems**
 
