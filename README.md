@@ -1,4 +1,4 @@
-- 👋 Hi, I’m @An8roK (Anirudh Venkatesh(
+- 👋 Hi, I’m @An8roK (Anirudh Venkatesh)
 - 👀 I’m interested Datascience.
 - 🌱 I’m currently learning Python and JS. I'm proficient in SQL
 - 💞️ I’m looking to collaborate on Data Science projects
@@ -9,29 +9,47 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anirudh-venkatesh-a11b3271/)
 [![Behance](https://img.shields.io/badge/Behance-1769FF?style=flat-square&logo=behance&logoColor=white)](https://www.behance.net/An8roK)
-[![Live Apps](https://img.shields.io/badge/Google_Cloud_Run-4_Live_Systems-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](#production-systems--live-on-google-cloud-run)
+[![Live Apps](https://img.shields.io/badge/Google_Cloud_Run-5_Live_Systems-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](#flagship-architecture--gcp-hub-and-spoke-quantitative-investment-lakehouse)
 
 Enterprise product owner, functional consultant, and solutions builder with 6+ years across CRM, ERP, banking/credit unions, and order management systems (`MBA, XLRI` · `Passed CFA Level III Exam` · `B.Arch`). I build financial, macroeconomic, and spatial decision engines from first principles—pairing leakage-free statistical modeling with lean, production cloud deployments.
 
 ---
 
-## Production Systems — Live on Google Cloud Run
+## Flagship Architecture — GCP Hub-and-Spoke Quantitative Investment Lakehouse
+
+A live 4-repository cloud-native investment platform on **Google Cloud Run (`us-west1`)**, **BigQuery (`US`)**, and **Cloud SQL PostgreSQL 16**. Three automated weekly signal-producer spokes publish typed Gold BigQuery contracts (`signals_macro`, `signals_equity`, `signals_credit`, `signals_market`) into a decoupled **Central Hub** (`portfolio-optimizer` `v1.0.1`).
+
+### Central Hub: [Institutional Portfolio Optimizer Hub (`v1.0.1`)](https://portfolio-optimizer-371024701820.us-west1.run.app) · [Repository](https://github.com/An8roK/portfolio-optimizer)
+* **Stage 1 — IPS Studio (`/`):** PostgreSQL-backed RRTTLLU policy intake, 7 pre-seeded institutional personas, 7-rule policy conflict audit, 5-stage **Subtractive Universe Funnel** (`220 bus assets → active Core ETFs + Satellites`), horizon Risk Glidepath, Goal-Funding Monte Carlo, and corridor drift rebalancing.
+* **Stage 2 — 4-Spoke BigQuery Signal Bus (`/signals`):** Read-only glass-box telemetry across all 4 Gold datasets with live freshness/DQ monitoring and client-mandate filtering.
+* **Stage 3 — 6-Method `cvxpy` Multi-Solver & BL Bridge (`/optimizer`):** Transparent `Reverse MVO (Pi) → 4-Spoke Signal Views → Black-Litterman Posterior (mu_BL)` engine (`CLARABEL` + Ledoit-Wolf shrinkage) with a 6-method **Solver Horse Race** (`BL-MVO`, `Classic MVO`, `GMV`, `Risk Parity`, `HRP`, `Reverse MVO`), friction-aware trade sheet, and PM Discretionary Override governance.
+* **Stage 4 — Decision Ledger & Causal Walk-Forward Replay (`/ledger`):** Immutable Cloud SQL Decision Journal & Paper Trade Blotter, **3-Curve Mark-to-Market Shadow NAV** decomposing `Total Active Alpha = System Signal Alpha + Human Override Alpha`, **Zero-Look-Ahead Causal Walk-Forward Replay** (enforced 30-day macro publication lag), and lightweight pure-`fpdf2` **4-Page Executive Dossier PDFs** (zero Chromium/Kaleido bloat).
+
+### Hub & Spokes Ecosystem (Live on Google Cloud Run)
+
+| Role & System | Access | Gold BigQuery Contract (`an8rok-labs`, `US`) | Core Modeling & Verified Proof Points |
+| :--- | :--- | :--- | :--- |
+| **Central Hub**<br>**Portfolio Optimizer (`v1.0.1`)** | [Live App](https://portfolio-optimizer-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/portfolio-optimizer) | Read-only consumer of `signals_macro`, `signals_equity`, `signals_credit`, `signals_market` + 8-table Cloud SQL OLTP (`ips_wealth`) | 6-method convex/hierarchical solver registry, AST-enforced zero-UI `core/`, bit-identical causal walk-forward invariance, 43 passing `pytest` checks (0 warnings). |
+| **Spoke 1: Macro**<br>**Global Business Cycle & Recession Engine (`v2.1`)** | [Live App](https://macro-cycle-recession-engine-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/macro-cycle-recession-engine) | `signals_macro.v1_cycle_phase_monthly`<br>`signals_macro.v1_cycle_forecast_monthly` | Strictly causal one-sided Kalman phase, 18M damped-harmonic forecast, and multi-horizon (`Now–18M`) recession risk across 10 economies + `G20`/`G4E`/`GLOBAL_SYNC` (`1970–Present`). |
+| **Spoke 2: Equity & ETFs**<br>**Cross-Border Equity Fundamentals Warehouse** | [Live App](https://equity-fundamentals-warehouse-371024701820.us-west1.run.app)<br>[Power BI](https://app.powerbi.com/view?r=eyJrIjoiMjdjNTZkYTUtNTFlOC00MmQ0LWIyZjctOGVkZTMyNzY2MmQ4IiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9)<br>[Repository](https://github.com/An8roK/equity-fundamentals-warehouse) | `signals_equity.v1_fundamental_factors`<br>`signals_market.v1_etf_universe`<br>`signals_market.v1_etf_prices_daily` | `$0/mo` 2-layer SEC EDGAR + India `.NS` warehouse (`192` cross-border equities across 11 sectors + `28` Core ETFs with 10Y daily prices), WACC/FCFF/Reverse-DCF, and Value/Quality/FCF factor z-scores. |
+| **Spoke 3: Credit**<br>**Corporate Credit Shadow-Rating Workbench** | [Live App](https://credit-rating-workbench-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/credit-rating-workbench) | `signals_credit.v1_default_risk`<br>`signals_credit.v1_market_spreads` | 18-notch ordinal scorecard (`OrdinalLogistic` + `HistGradientBoosting`), structural Merton/KMV PD, and daily FRED HY/IG OAS regimes; **1.52–1.56** Notch MAE, **0.91–0.93** IG ROC-AUC out-of-sector; `0.23s` cold load on `512Mi`. |
+
+---
+
+## Other Production Systems
 
 | System | Access | Core Architecture & Modeling | Verified Proof Points |
 | :--- | :--- | :--- | :--- |
-| **Global Macro Recession Predictor** | [Live App](https://macro-recession-predictor-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/macro-recession-predictor) | Automated weekly `Cloud Scheduler → Cloud Run Job → BigQuery` ETL across FRED, BIS, and OECD SDMX covering 6 regions (`GLOBAL`, `US`, `EU`, `JP`, `CN`, `IN`) and 5 horizons (`0M–18M`). | Zero-leakage expanding walk-forward CV with publication-lag & GDP-settlement embargoes; **0.91–0.94** US 0M OOS ROC-AUC; causal handling of live macro series gaps. |
-| **Corporate Credit Shadow-Rating Workbench** | [Live App](https://credit-rating-workbench-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/credit-rating-workbench) | 18-notch ordinal credit scorecard (`OrdinalLogistic` + `HistGradientBoosting`), strict OOF Rating-Gap Screener, and coherent balance-sheet stress-test simulator across `1,224` NSE-listed corporates. | Negative-denominator-proof implied debt reconstruction; **1.52–1.56** Notch MAE, **0.80–0.82** QWK, **0.91–0.93** IG ROC-AUC holding out-of-sector (`GroupKFold`); `0.23s` cold load on `512Mi`. |
 | **Biomechanical Football Advantage Engine** | [Live App](https://football-advantage-engine-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/football-advantage-engine) | Dual-mode `10 Hz` Interactive Match Engine + constant-memory `25 FPS` SkillCorner 3D Body Pose & `10 FPS` Tracking pipeline computing anisotropic control, Delaunay defensive matrix (`λ₂`, `HΔ`), and 3-way `ΔC` decomposition. | `98.9%` 3D-pose coverage (`4,020` events, `3.97 MB` artifacts, `0.43s` load); beats isotropic Pitch Control by **+0.121 AUC** on line-break passes & **+0.092 AUC** on pass completion. |
-| **Multi-Asset Portfolio Optimizer** | [Live App](https://portfolio-optimizer-371024701820.us-west1.run.app)<br>[Repository](https://github.com/An8roK/portfolio-optimizer) | IPS-style asset allocation workbench featuring constrained `SLSQP` optimization, Monte Carlo efficient frontier simulation, and historical regime sensitivity backtesting. | Stateless on-demand Cloud Run service computing Sharpe, Sortino, Max Drawdown, SPY Beta, and 95% historical `VaR` / `CVaR` in memory. |
 
 ---
 
 ## Engineering & Modeling Principles
 
-* **Zero Leakage by Construction:** Strict walk-forward embargoes, publication-lag shifts, fold-isolated scalers/peer medians, and 100% out-of-fold scoring before any performance metric or screener flag is reported.
-* **First-Principles Domain Math:** Accounting identities (recovering positive implied debt on negative-equity balance sheets) and biomechanics (verified 3D hip-facing vectors, stance-foot penalties, and Delaunay cover matrices) over black-box feature dumps.
-* **Honest Calibration Over Cherry-Picking:** Every live workbench ships with a dedicated Validation & Audit tab surfacing Brier Scores, out-of-sector generalization, and finite-sample failure modes alongside wins.
-* **Lean Production Footprint:** All four services run on `python:3.14-slim` Google Cloud Run containers (`512Mi–1Gi` RAM, scale-to-zero), backed by automated invariant verification suites (`tests/verify_pipeline.py`) and standardized via [`antigravity-template`](https://github.com/An8roK/antigravity-template).
+* **Zero Leakage by Construction:** Strict walk-forward embargoes, 30-day macro publication-lag shifts, fold-isolated scalers/peer medians, and 100% out-of-fold scoring before any performance metric or screener flag is reported.
+* **First-Principles Domain Math:** Accounting identities (recovering positive implied debt on negative-equity balance sheets), convex Black-Litterman & risk-parity optimization, and biomechanics (verified 3D hip-facing vectors and Delaunay cover matrices) over black-box feature dumps.
+* **Honest Calibration Over Cherry-Picking:** Every live workbench ships with dedicated Validation, Governance, and Audit views surfacing Brier Scores, out-of-sector generalization, override attribution, and finite-sample failure modes alongside wins.
+* **Lean Production Footprint:** All five services run on `python:3.14-slim` Google Cloud Run containers (`512Mi–1Gi` RAM, scale-to-zero), backed by automated invariant verification suites and standardized via [`antigravity-template`](https://github.com/An8roK/antigravity-template).
 
 ---
 
@@ -39,7 +57,7 @@ Enterprise product owner, functional consultant, and solutions builder with 6+ y
 
 | Focus | Tools & Qualifications |
 | :--- | :--- |
-| **Languages & Analytics** | Python (`pandas`, `numpy`, `scipy`, `scikit-learn`, `pyarrow`), SQL (`PostgreSQL`, `BigQuery`), R |
-| **Product & Visualization** | Streamlit, Plotly, Power BI |
-| **Cloud & Engineering** | Google Cloud (`Cloud Run`, `Cloud Run Jobs`, `BigQuery`, `Cloud Scheduler`, `Secret Manager`), Docker, Git/GitHub |
+| **Languages & Quant** | Python (`pandas`, `numpy`, `scipy`, `cvxpy`, `scikit-learn`, `SQLAlchemy`, `pyarrow`), SQL (`PostgreSQL`, `BigQuery`), R |
+| **Product & Visualization** | Streamlit, Plotly, Power BI, `fpdf2` |
+| **Cloud & Engineering** | Google Cloud (`Cloud Run`, `Cloud Run Jobs`, `BigQuery`, `Cloud SQL`, `Cloud Scheduler`, `Secret Manager`), Docker, Alembic, Git/GitHub |
 | **Domain & Credentials** | MBA (XLRI Jamshedpur) · Passed CFA Level III Exam · B.Arch · Creatio CRM & Microsoft Dynamics 365 ERP Certifications |
