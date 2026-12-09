@@ -4,7 +4,7 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/anirudh-venkatesh-a11b3271/)
 [![Behance](https://img.shields.io/badge/Behance-1769FF?style=flat-square&logo=behance&logoColor=white)](https://www.behance.net/An8roK)
-[![Live Apps](https://img.shields.io/badge/Google_Cloud_Run-5_Live_Systems-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](#flagship-architecture--gcp-hub-and-spoke-quantitative-investment-lakehouse)
+[![Live Apps](https://img.shields.io/badge/Google_Cloud_Run-6_Live_Systems-4285F4?style=flat-square&logo=googlecloud&logoColor=white)](#flagship-architecture--gcp-hub-and-spoke-quantitative-investment-lakehouse)
 
 Enterprise product owner, functional consultant, and solutions builder with 6+ years across CRM, ERP, banking/credit unions, and order management systems (`MBA, XLRI` · `Passed CFA Level III Exam` · `B.Arch`). I build financial, macroeconomic, and spatial decision engines from first principles—pairing leakage-free statistical modeling with lean, production cloud deployments.
 
@@ -36,6 +36,8 @@ A live 4-repository cloud-native investment platform on **Google Cloud Run (`us-
 
 | System | Live App | Repository | Core Architecture & Modeling | Verified Proof Points |
 | :--- | :--- | :--- | :--- | :--- |
+| **Global Liquidity & Historical Capital Allocation Observatory** | [Power BI](https://app.powerbi.com/view?r=eyJrIjoiNDUxODY5YWMtOTZiMy00ZTJkLWIyMzItZTYyNzE5NWJjNjJmIiwidCI6ImE3Mzc4Zjk2LTExZjUtNDQwMC04NWI3LTg4MjAzNmEwN2E4NiJ9) | [Repo](https://github.com/An8roK/global-capital-atlas) | Python + **DuckDB** analytical warehouse & **Power BI as Code (`PBIP` / `TMDL` / `PBIR`)** 7-table Star Schema with zero-gateway GitHub Actions monthly refresh; tracks multi-tier liquidity (`M0_CB`, `M1`, `M2`, `M3`) across 6 economies (FRED + World Bank), 225+ years of equity sector rotation (`1800–1925` benchmarks + `1926–Present` Ken French 49-Industry), and regime-level **Cantillon flow attribution** (`delta_share_bps`, M2-deflated indices, 36M rolling liquidity betas). | Tracks **`$105.5T`** global broad liquidity & **`$111.3T`** regional equity across 6 economies; proves `Consumer Staples` (*Buffett Anchor*) holds the lowest 100Y share volatility (`2.93%` StdDev) vs. COVID-19 Tech liquidity skew (`+657 bps`, `1.46x` beta); `21` passing `pytest` + official Microsoft PBIR JSON Schema checks. |
+| **SwaraScope (`v0.7.1`)**<br>Carnatic Pitch, Gamaka & Raga Analytics | [App](https://swara-scope-371024701820.us-west1.run.app) | [Repo](https://github.com/An8roK/swara-scope) | Headless pure-NumPy/SciPy DSP core (`core/`) + **FastAPI** Dark Oscilloscope workbench (`app/`) with VRAM-guarded **BS-Roformer → Demucs v4 → tanpura comb filter → dual-voice `torchfcpe`** (`10 ms` hop), **137-raga** catalog (72 Melakartas + 64 Janyas), slope-constrained Subsequence DTW motif finder, real-time YIN mic Practice Lab, **UMAP + HDBSCAN** archetype explorer, and leak-free `StratifiedGroupKFold` Champion-vs-Challenger ML pipeline. | `< 5.5 GiB` consumer GPU footprint with CPU-only read-only Cloud Run showcase (`34` compacted clips, sub-`250 ms` pre-baked UMAP hydration, build-time `< 2.0s` latency & pickle ABI gate); AST-enforced zero-UI/ML purity in `core/`. |
 | **Biomechanical Football Advantage Engine** | [App](https://football-advantage-engine-371024701820.us-west1.run.app) | [Repo](https://github.com/An8roK/football-advantage-engine) | Dual-mode `10 Hz` Interactive Match Engine + constant-memory `25 FPS` SkillCorner 3D Body Pose & `10 FPS` Tracking pipeline computing anisotropic control, Delaunay defensive matrix (`λ₂`, `HΔ`), and 3-way `ΔC` decomposition. | `98.9%` 3D-pose coverage (`4,020` events, `3.97 MB` artifacts, `0.43s` load); beats isotropic Pitch Control by **+0.121 AUC** on line-break passes & **+0.092 AUC** on pass completion. |
 
 ---
@@ -45,7 +47,7 @@ A live 4-repository cloud-native investment platform on **Google Cloud Run (`us-
 * **Zero Leakage by Construction:** Strict walk-forward embargoes, 30-day macro publication-lag shifts, fold-isolated scalers/peer medians, and 100% out-of-fold scoring before any performance metric or screener flag is reported.
 * **First-Principles Domain Math:** Accounting identities (recovering positive implied debt on negative-equity balance sheets), convex Black-Litterman & risk-parity optimization, and biomechanics (verified 3D hip-facing vectors and Delaunay cover matrices) over black-box feature dumps.
 * **Honest Calibration Over Cherry-Picking:** Every live workbench ships with dedicated Validation, Governance, and Audit views surfacing Brier Scores, out-of-sector generalization, override attribution, and finite-sample failure modes alongside wins.
-* **Lean Production Footprint:** All five services run on `python:3.14-slim` Google Cloud Run containers (`512Mi–1Gi` RAM, scale-to-zero), backed by automated invariant verification suites and standardized via [`antigravity-template`](https://github.com/An8roK/antigravity-template).
+* **Lean Production Footprint:** Cloud Run services run on slim Python containers (`512Mi–2Gi` RAM, scale-to-zero) alongside zero-gateway GitHub Actions + Power BI Service (`PBIP`/`TMDL`/`PBIR`) pipelines, backed by automated invariant verification suites and standardized via [`antigravity-template`](https://github.com/An8roK/antigravity-template).
 
 ---
 
@@ -53,7 +55,7 @@ A live 4-repository cloud-native investment platform on **Google Cloud Run (`us-
 
 | Focus | Tools & Qualifications |
 | :--- | :--- |
-| **Languages & Quant** | Python (`pandas`, `numpy`, `scipy`, `cvxpy`, `scikit-learn`, `SQLAlchemy`, `pyarrow`), SQL (`PostgreSQL`, `BigQuery`), R |
-| **Product & Visualization** | Streamlit, Plotly, Power BI, `fpdf2` |
+| **Languages & Quant** | Python (`pandas`, `numpy`, `scipy`, `cvxpy`, `scikit-learn`, `SQLAlchemy`, `pyarrow`), SQL (`PostgreSQL`, `BigQuery`, `DuckDB`), R |
+| **Product & Visualization** | Streamlit, FastAPI, Plotly, Power BI (`PBIP` / `TMDL` / `PBIR` / DAX), `fpdf2` |
 | **Cloud & Engineering** | Google Cloud (`Cloud Run`, `Cloud Run Jobs`, `BigQuery`, `Cloud SQL`, `Cloud Scheduler`, `Secret Manager`), Docker, Alembic, Git/GitHub |
 | **Domain & Credentials** | MBA (XLRI Jamshedpur) · Passed CFA Level III Exam · B.Arch · Creatio CRM & Microsoft Dynamics 365 ERP Certifications |
